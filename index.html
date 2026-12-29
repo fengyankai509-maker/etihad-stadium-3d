@@ -401,11 +401,10 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
 #panelBody .adNotes a{color:#acdcfc;text-decoration:none}
 #panelBody .adNotes a:hover{color:white;text-decoration:underline;text-underline-offset:3px}
 .adNotes button{font:inherit;color:white;white-space:nowrap;padding:5px 9px;min-height:29px;border:1px solid #acd7fa3b;background:#a9d5ed11;border-radius:7px}
-.adNotes button[aria-pressed=true]{color:#05203d;background:var(--light)}
+#panelBody .adNotes button[aria-pressed=true]{color:#05203d;background:var(--light)}
 .programPicker #cue{color:#fff;text-shadow:0 0 2px #001726,0 0 5px #00172a}
-
 </style>
-</head>
+<link rel="preload" as="fetch" href="./etihad.stad?v=b58f96dad322" crossorigin="anonymous" fetchpriority="high"></head>
 <body>
 <main id="experience" aria-label="曼城伊蒂哈德球场三维漫游">
  <canvas id="screen" aria-label="可交互球场。拖动观察，滚轮缩放。点击座椅进入观众视角。" tabindex="0"></canvas>
@@ -495,7 +494,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  <div id="notice" role="status" aria-live="polite"></div>
  <noscript>打开此交互球场需要启用 JavaScript 和 WebGL 2。</noscript>
 </main>
-<script src="./stadium.js" defer></script>
+<script src="./stadium.js?v=b113db0b8fa7" defer fetchpriority="high"></script>
 <script id="acknowledgments" type="text/plain">伊蒂哈德球场  /  看台漫游
 这是独立制作的互动建筑研究，参照 2026/27 赛季公开资料。为方便检视模型，场内留空。
 看台区域、座椅、广告时序、球场周边和光照有估算，并非俱乐部的官方导览或票务座位图。
@@ -584,6 +583,26 @@ https://polyhaven.com/a/oak_veneer_02
 太阳位置使用曼彻斯特当地日期、经度和纬度计算，能见度、材料反射、灯具数量、配光及开灯时间依照照片模拟。
 
 Open source software licenses
+
+UEFA Champions League · Manchester City – AEK Athens · 20 October 2026
+https://www.uefa.com/uefachampionsleague/match/2049591/
+https://www.uefa.com/newsfiles/UCL/2027/2049591_LU.pdf
+https://www.mancity.com/news/mens/city-v-aek-athens-match-gallery-ucl-20-oct-63928096
+Ring displays and team graphics interpret the gallery. The selected perimeter artwork, motion graphics and running order are simulated. Club and tournament logos belong to their respective owners.
+https://img.uefa.com/imgml/TP/teams/logos/700x700/50129.png
+https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_Logo_Wordmark.svg
+https://commons.wikimedia.org/wiki/File:UEFA_Champions_League_logo_no_text.svg
+https://commons.wikimedia.org/wiki/File:Qatar_Airways_logo.svg
+https://commons.wikimedia.org/wiki/File:Hyundai_logo.svg
+https://commons.wikimedia.org/wiki/File:Hyundai_symbol.svg
+https://commons.wikimedia.org/wiki/File:PlayStation_5_logo_and_wordmark.svg
+https://commons.wikimedia.org/wiki/File:Heineken_logo.svg
+https://commons.wikimedia.org/wiki/File:FedEx_Corporation_-_2016_Logo.svg
+https://commons.wikimedia.org/wiki/File:Bet365_Logo.svg
+https://commons.wikimedia.org/wiki/File:Mastercard-logo.svg
+https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg
+https://cdn.worldvectorlogo.com/logos/crypto-com-1.svg
+https://commons.wikimedia.org/wiki/File:Lays-Logo.png
 
 three
 The MIT License
