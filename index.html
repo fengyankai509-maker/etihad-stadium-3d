@@ -416,8 +416,42 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  .lighting button.active{padding-inline:9px}
 }
 
+
+/* Local playback appears only on the pitchside and screen inspection cameras. */
+#pitchPlayer{position:absolute;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 1.15vw + 74px);left:50%;transform:translateX(-50%);padding:4px;display:flex;align-items:center;pointer-events:auto;gap:0;border-radius:28px;background:rgba(4,21,39,.84)}
+#pitchPlayer button{width:37px;height:37px;min-height:37px}
+#pitchPlayer button .ico{height:18px;width:18px}
+#pitchPlayer .stripDisplay{width:165px;min-width:0;position:relative;margin:0 9px 0 6px;text-align:left;display:flex;flex-direction:column;justify-content:center}
+#pitchPlayer #cueName{font-size:.851rem;line-height:1.15;font-weight:630;display:flex;justify-content:flex-start;width:100%;height:22px;min-height:22px;gap:7px;padding:0 5px;border-radius:3px}
+#cueName span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cueName i{display:block;flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px #ffffff82}
+#cueLine{appearance:none;-webkit-appearance:none;box-sizing:border-box;margin:0;height:14px;cursor:pointer;min-width:0;width:100%;padding:0 4px;background:none;touch-action:none}
+#cueLine::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(to right,var(--light) var(--ad-f,0%),#ffffff42 var(--ad-f,0%))}
+#cueLine::-webkit-slider-thumb{appearance:none;margin-top:-2px;width:7px;height:7px;border-radius:50%;background:#e5f5ff}
+#cueLine::-moz-range-track{height:3px;border-radius:3px;background:#ffffff42}
+#cueLine::-moz-range-progress{height:3px;border-radius:3px;background:var(--light)}
+#cueLine::-moz-range-thumb{width:7px;height:7px;border:0;border-radius:50%;background:#e5f5ff}
+#pitchPlayer:not([hidden])~#tips{display:none}
+@media(max-width:820px),(max-height:590px){
+ #pitchPlayer{bottom:calc(max(17px,env(safe-area-inset-bottom)) + 143px);max-width:calc(100% - 32px)}
+ #pitchPlayer button{width:40px;min-width:40px;min-height:40px;height:40px}
+ #pitchPlayer .stripDisplay{width:min(147px,calc(100vw - 214px));margin:0 8px 0 4px}
+ #pitchPlayer #cueName{font-size:.808rem}
+ #cueLine{height:19px}
+}
+@media(max-height:610px) and (orientation:landscape){
+ #pitchPlayer{bottom:72px}
+ #pitchPlayer button{width:35px;min-width:35px;height:35px;min-height:35px}
+ #pitchPlayer .stripDisplay{width:133px}
+ #pitchPlayer #cueName{height:19px;min-height:19px}
+ #cueLine{height:15px}
+}
+@media(max-height:440px) and (orientation:portrait){
+ #pitchPlayer{display:none}
+}
+
 </style>
-<link rel="preload" as="fetch" href="./etihad.stad?v=5aee08a43d36" crossorigin="anonymous" fetchpriority="high"></head>
+<link rel="preload" as="fetch" href="./etihad.stad?v=1d52733789d4" crossorigin="anonymous" fetchpriority="high"></head>
 <body>
 <main id="experience" aria-label="曼城伊蒂哈德球场三维漫游">
  <canvas id="screen" aria-label="可交互球场。拖动观察，滚轮缩放。点击座椅进入观众视角。" tabindex="0"></canvas>
@@ -471,6 +505,16 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
      <button data-act="full" title="全屏 F" aria-label="全屏" data-icon="full"></button>
     </div>
   </aside>
+  <section id="pitchPlayer" class="glass" aria-label="场边广告控制" hidden>
+    <button data-led="before" aria-label="上一组场边广告" title="上一组" data-icon="prev"></button>
+    <button id="cuePlay" data-led="play" aria-label="暂停场边广告" title="暂停场边广告" data-icon="pause"></button>
+    <button data-led="next" aria-label="下一组场边广告" title="下一组" data-icon="next"></button>
+    <div class="stripDisplay">
+      <button id="cueName" data-led="title" title="查看轮播列表和参考资料"><i></i><span></span></button>
+      <input id="cueLine" type="range" min="0" max="8500" value="0" step="10" aria-label="广告播放进度">
+    </div>
+    <button id="cueLock" data-led="pin" data-icon="loop" aria-pressed="false" aria-label="单条循环" title="单条循环"></button>
+  </section>
   <div id="tips"><span class="pcHelp" data-icon="move">拖动环顾</span><i></i><span class="pcHelp" data-icon="wheel">滚轮缩放</span><i></i><span class="pcHelp" data-icon="seat">点座入席</span><span class="touchHelp">拖动环顾　双指缩放　点座入席</span></div>
   <div id="seatHover" hidden><span></span></div>
   <footer>
@@ -508,7 +552,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  <div id="notice" role="status" aria-live="polite"></div>
  <noscript>打开此交互球场需要启用 JavaScript 和 WebGL 2。</noscript>
 </main>
-<script src="./stadium.js?v=0b70097d82a4" defer fetchpriority="high"></script>
+<script src="./stadium.js?v=79960b709e8f" defer fetchpriority="high"></script>
 <script id="acknowledgments" type="text/plain">伊蒂哈德球场  /  看台漫游
 这是独立制作的互动建筑研究，参照 2026/27 赛季公开资料。为方便检视模型，场内留空。
 看台区域、座椅、广告时序、球场周边和光照有估算，并非俱乐部的官方导览或票务座位图。
@@ -638,6 +682,18 @@ The example sequence and transitions have been reconstructed from selected match
 
 Roof and hanging loudspeaker reference. Configuration and dimensions approximated for the visual study.
 https://www.nexo-sa.com/wp-content/uploads/43652-Stadium-Brochure-V2-FOR-PRINT-pages.pdf#page=30
+
+
+LED 结构与场边测试
+标准箱体按 Usport X 6 尺寸，双排 496 平方米。通道数量见厂商采访。箱体总数、门宽、位置及机件为模拟。PUMA 采用横版标志，未复刻整段球鞋广告。
+https://unilumin.de/manchester-city.html
+https://www.unilumin.de/usport-x
+https://unilumin.de/assets/images/4/Usport%20X%20drawing-0031d308.jpg
+https://www.coliseum-online.com/unilumin-led-work-does-the-talking/
+https://www.uniluminsports.com/themes/pc/default/assets/images/logo.svg
+https://unilumin.de/assets/images/0/Manchester_City-c67e0954.jpg
+https://unilumin.de/assets/images/f/1.3_supersized_branded_content_puma-2__original_-52e0fd9f.jpg
+https://www.ventuz.com/customers/story-manchester-city-stadium/
 
 
 three
