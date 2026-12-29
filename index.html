@@ -403,8 +403,21 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
 .adNotes button{font:inherit;color:white;white-space:nowrap;padding:5px 9px;min-height:29px;border:1px solid #acd7fa3b;background:#a9d5ed11;border-radius:7px}
 #panelBody .adNotes button[aria-pressed=true]{color:#05203d;background:var(--light)}
 .programPicker #cue{color:#fff;text-shadow:0 0 2px #001726,0 0 5px #00172a}
+
+@media(max-width:424px){
+ header .identity>span{display:none}
+ #actions .lighting button{width:clamp(32px,9vw,37px)}
+}
+@media(max-width:350px){
+ #actions .lighting button{min-width:26px;width:clamp(26px,9vw,31px)}
+}
+@media(min-width:821px) and (max-width:885px){
+ .lighting button span{display:none}
+ .lighting button.active{padding-inline:9px}
+}
+
 </style>
-<link rel="preload" as="fetch" href="./etihad.stad?v=4b33ea867975" crossorigin="anonymous" fetchpriority="high"></head>
+<link rel="preload" as="fetch" href="./etihad.stad?v=5aee08a43d36" crossorigin="anonymous" fetchpriority="high"></head>
 <body>
 <main id="experience" aria-label="曼城伊蒂哈德球场三维漫游">
  <canvas id="screen" aria-label="可交互球场。拖动观察，滚轮缩放。点击座椅进入观众视角。" tabindex="0"></canvas>
@@ -416,6 +429,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
    <div id="actions">
     <div class="glass lighting" aria-label="光照" role="group">
      <button data-time="day" aria-label="日光" title="日光" class="active" data-icon="sun"><span>日光</span></button>
+     <button data-time="breaks" aria-label="云隙光" title="云隙光" data-icon="breaks"><span>云隙光</span></button>
      <button data-time="cloud" aria-label="阴天" title="阴天" data-icon="cloud"><span>阴天</span></button>
      <button data-time="dawn" aria-label="晨光" title="晨光" data-icon="rise"><span>晨光</span></button>
      <button data-time="gold" aria-label="黄昏" title="黄昏" data-icon="sunset"><span>黄昏</span></button>
@@ -494,7 +508,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  <div id="notice" role="status" aria-live="polite"></div>
  <noscript>打开此交互球场需要启用 JavaScript 和 WebGL 2。</noscript>
 </main>
-<script src="./stadium.js?v=a87f5b519ddd" defer fetchpriority="high"></script>
+<script src="./stadium.js?v=0b70097d82a4" defer fetchpriority="high"></script>
 <script id="acknowledgments" type="text/plain">伊蒂哈德球场  /  看台漫游
 这是独立制作的互动建筑研究，参照 2026/27 赛季公开资料。为方便检视模型，场内留空。
 看台区域、座椅、广告时序、球场周边和光照有估算，并非俱乐部的官方导览或票务座位图。
@@ -512,6 +526,7 @@ https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 
 天空与表面材质 
 Poly Haven (CC0)
+https://polyhaven.com/a/farm_field_puresky
 https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky
 https://polyhaven.com/a/kloofendal_overcast_puresky
 https://polyhaven.com/a/kloppenheim_06_puresky
@@ -603,6 +618,27 @@ https://commons.wikimedia.org/wiki/File:Mastercard-logo.svg
 https://commons.wikimedia.org/wiki/File:Mastercard_2019_logo.svg
 https://cdn.worldvectorlogo.com/logos/crypto-com-1.svg
 https://commons.wikimedia.org/wiki/File:Lays-Logo.png
+
+
+Manchester City v Sunderland • 20 September 2026
+https://www.mancity.com/news/mens/city-v-sunderland-match-gallery-pl-20-sep-63925501
+https://www.mancity.com/meta/media/rproprrk/etihad.png
+https://www.mancity.com/meta/media/33iawdiv/warm-up.png
+https://www.mancity.com/meta/media/2jnbmu21/1-0-enzo.png
+https://www.mancity.com/meta/media/fkkhhjyk/4-2-semenyo.png
+https://resources.premierleague.com/premierleague/badges/t56.svg
+https://www.premierleague.com/resources/v1.60.4/i/svg-output/icons.svg#elements-pl-logo-dark
+https://www.mandarinoriental.com/img/icons/logo-icon.svg
+https://press.mandarinoriental.com/new-visual-id/?lang=eng
+https://visitabudhabi.ae/-/media/feature/platform/header/logo/vectorexperience-abudhabi-logo.svg
+https://mancityyasresidences.ohana.ae/
+https://cdn.prod.website-files.com/69579136c00b0d761f8919dd/697344d40d22d3ac615c3fcd_YASbyOhana_Logo_horizontal-white.svg
+https://commons.wikimedia.org/wiki/File:Puma-logo-(text).svg
+The example sequence and transitions have been reconstructed from selected match photographs. Graphics include monochrome conversions, new typesetting and estimated layouts. No match footage is embedded. Logos belong to their respective owners.
+
+Roof and hanging loudspeaker reference. Configuration and dimensions approximated for the visual study.
+https://www.nexo-sa.com/wp-content/uploads/43652-Stadium-Brochure-V2-FOR-PRINT-pages.pdf#page=30
+
 
 three
 The MIT License
