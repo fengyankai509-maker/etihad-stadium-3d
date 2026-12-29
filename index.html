@@ -450,8 +450,42 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  #pitchPlayer{display:none}
 }
 
+
+/* Use a single lazily requested sheet of stills generated in this viewer. */
+.viewCount{font-size:.83rem;font-weight:510;color:#a9c8e6;margin-left:10px;white-space:nowrap}
+.viewTools{display:flex;align-items:center;flex-shrink:0;gap:9px;padding:3px 2px 12px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.viewTools label{display:flex;position:relative;align-items:center;min-width:0}
+.filterSearch{flex:1}
+.filterGroup{width:106px}
+.viewTools input,.viewTools select{display:block;min-width:0;width:100%;height:40px;border:none;background:#d7efff12;border-radius:10px;padding:0 12px;font-size:16px;-webkit-user-select:text;user-select:text;appearance:none}
+.viewTools input::placeholder{color:#b4ccdd}
+.viewTools input{padding-left:37px}
+.viewTools select{padding-right:27px;cursor:pointer;font-size:.93rem}
+.viewTools .ico{position:absolute;left:11px;height:18px;width:18px;pointer-events:none;color:var(--light)}
+.viewTools .filterGroup .ico{left:auto;right:9px;height:16px;width:16px}
+#panelBody:has(.finder){padding:2px 3px 4px 0}
+.finder section{display:flex;flex-direction:column;gap:2px}
+.finder section+section{margin-top:13px}
+.finder h3{padding:3px 1px;letter-spacing:.04em}
+#panelBody .finder .row{gap:12px;padding:8px;border-radius:12px;white-space:normal}
+.finder .row i{display:block;flex:0 0 94px;aspect-ratio:16/9;box-shadow:inset 0 0 0 1px #cfe7ff22;background:#0a2339 var(--vantage);background-size:var(--stills);background-repeat:no-repeat;border-radius:7px}
+.finder .row div{flex:1;min-width:0;gap:2px}
+.finder .row strong{font-weight:580}
+.finder .row span{line-height:1.38;color:#caddec;opacity:1}
+.finder .row .ico{margin-left:auto;width:18px;color:var(--light)}
+.finder .row[aria-pressed=true]{background:#62b7ee2e;box-shadow:inset 0 0 0 1px #72c4ff6b}
+#panelBody .finder .row:focus-visible{outline-offset:-2px}
+#panelBody .viewEmpty{margin:18px 10px 20px}
+@media(max-width:405px),(max-height:490px){
+  #panelBody .finder .row{padding:7px 6px;gap:10px}
+  .finder .row i{flex-basis:77px}
+  .finder .row strong{font-size:.936rem}
+  .filterGroup{width:95px}
+  .viewTools select{font-size:14px}
+}
+
 </style>
-<link rel="preload" as="fetch" href="./etihad.stad?v=cc24293dad86" crossorigin="anonymous" fetchpriority="high"></head>
+<link rel="preload" as="fetch" href="./etihad.stad?v=18747dccadda" crossorigin="anonymous" fetchpriority="high"></head>
 <body>
 <main id="experience" aria-label="曼城伊蒂哈德球场三维漫游">
  <canvas id="screen" aria-label="可交互球场。拖动观察，滚轮缩放。点击座椅进入观众视角。" tabindex="0"></canvas>
@@ -552,7 +586,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  <div id="notice" role="status" aria-live="polite"></div>
  <noscript>打开此交互球场需要启用 JavaScript 和 WebGL 2。</noscript>
 </main>
-<script src="./stadium.js?v=a2ffe9dd13fe" defer fetchpriority="high"></script>
+<script src="./stadium.js?v=6a53d8f8998a" defer fetchpriority="high"></script>
 <script id="acknowledgments" type="text/plain">伊蒂哈德球场  /  看台漫游
 这是独立制作的互动建筑研究，参照 2026/27 赛季公开资料。为方便检视模型，场内留空。
 看台区域、座椅、广告时序、球场周边和光照有估算，并非俱乐部的官方导览或票务座位图。
@@ -702,6 +736,18 @@ https://www.mancity.com/news/club/new-north-stand-first-look-63906312
 https://www.mancity.com/meta/media/rproprrk/etihad.png
 https://www.mancity.com/news/club-news/club-news/2015/august/south-stand-gallery-2-august
 依据俱乐部看台图、服务说明和照片推断。软包区域逐排分布、编号、转轴与通道设备按三维模型模拟。西北角赛前状态有三块独立牌和一个开口。屏幕安装位置可能因场次调整。
+
+
+上层看台、球场标识和透光窗
+东看台白色排字、布幅和分流楼梯按照多张现场照片匹配。未显示的文字和连接构件采用近似设计。ETIHAD 与 PUMA 轮廓来自曼城官方手册。STADIUM 字形使用公开的同名标志参考，未取得场馆的标识制作图。横幅和欧冠环屏可在相同位置切换。
+https://www.mancity.com/meta/media/fladvfjm/north-stand-test-event-2.jpg
+https://www.mancity.com/meta/media/djcprqot/etihad.png
+https://www.mancity.com/meta/media/3m5dlobc/201920-supporter-guide.pdf#page=9
+https://commons.wikimedia.org/wiki/File:Etihad_Stadium_logo.svg
+https://www.flickr.com/photos/zawtowers/3462647469
+https://www.usmodernist.org/AJUK/AJUK-2002-05-16.PDF#page=31
+https://www.arielplastics.com/~/media/Files/Daylight-Systems-Document-Library/Marketing-Documents/Stadia---Technical-Guide.pdf#page=12
+https://www.arup.com/en-us/projects/etihad-stadium/
 
 
 three
