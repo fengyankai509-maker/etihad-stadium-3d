@@ -329,6 +329,81 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  #panelBody .bayMap{gap:6px;padding:1px}.bayMap button{height:27px}
 }
 
+
+/* Daylight study */
+#solarToggle{margin-left:5px;position:relative}
+#solarToggle:before{content:"";position:absolute;left:-4px;top:23%;width:1px;height:54%;background:#cfecff44}
+#solarToggle span,#solarStamp{font-variant-numeric:tabular-nums}
+#sunDial{pointer-events:auto;position:absolute;z-index:2;top:calc(max(16px,env(safe-area-inset-top)) + 74px + 1vw);right:var(--p);width:min(383px,100% - 2*var(--p));padding:12px 16px 15px;border-radius:23px;background:rgba(6,23,40,.89);color:#f8fcff}
+#sunDial .dateRow,#sunDial .solarMeter,#sunDial .solarTrack div{display:flex;align-items:center;justify-content:space-between;gap:11px}
+#sunDial strong{font-weight:630;font-size:.96rem;white-space:nowrap;letter-spacing:.02em}
+#solarDate{color-scheme:dark;border:0;background:#c3ecff14;border-radius:9px;padding:5px 8px;min-width:0;max-width:144px;cursor:pointer;text-align:center;font:600 .95rem Num,system-ui,sans-serif;color:#d4efff}
+#sunDial #solarClose{margin:-4px -7px -4px 0;min-width:32px;min-height:32px;color:#e0f0ff}
+#solarClose .ico{width:18px}
+#sunDial .solarMeter{margin:13px 0 0}
+#sunDial #solarPlay{border-radius:50%;width:39px;height:39px;min-width:39px;background:#addefb;color:#0e2336}
+#solarPlay .ico{width:18px;height:18px}
+#solarStamp{font:600 1.67rem/1 Num,system-ui,sans-serif}
+#sunDial output{display:flex;align-items:baseline;gap:4px}
+#solarZone{font:600 .72rem Num,system-ui,sans-serif;color:#b1c8d8}
+#sunDial .solarTrack{position:relative;flex:1;min-width:75px}
+#solarTime{height:26px;padding:0;margin:0;width:100%;cursor:pointer;background:none;appearance:none;-webkit-appearance:none;accent-color:#fff;display:block;touch-action:pan-y}
+#solarTime::-webkit-slider-runnable-track{height:5px;border-radius:9px;background:linear-gradient(90deg,#ffb875 0%,#fff4be 17%,#9bd4ff 46%,#c2e8ff 65%,#ffbf73 100%)}
+#solarTime::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;height:15px;width:15px;border-radius:50%;margin-top:-5px;background:white;box-shadow:0 0 0 2px #17364e,0 3px 9px #0004}
+#sunDial .solarTrack div{color:#c4d9ea;font:600 .735rem/1 Num,system-ui,sans-serif}
+#solarAngle{margin:11px 0 0;font-size:.79rem;color:#a6c4dc;font-variant-numeric:tabular-nums}
+@media(max-width:820px){
+ #sunDial{top:calc(max(16px,env(safe-area-inset-top)) + 61px)}
+}
+@media(max-width:480px){
+ .identity{gap:7px}
+ .identity strong{font-size:1.21rem}
+ .identity span span{font-size:.68rem;letter-spacing:.145em}
+ .identity img{width:38px}
+ #actions .lighting button{min-width:31px;width:33px}
+ #actions .lighting button.active{padding-inline:5px}
+ #solarToggle{margin-left:3px}
+ #sunDial{top:calc(max(14px,env(safe-area-inset-top)) + 53px);padding:10px 14px 12px}
+}
+@media(max-width:384px){
+ .identity>span{display:none}
+ #actions .lighting button{width:clamp(30px,10.02vw,36px)}
+ header{gap:5px}
+ #sunDial strong{font-size:.88rem}
+ #sunDial .dateRow{gap:6px}
+ #solarDate{max-width:124px}
+ #sunDial .solarMeter{gap:8px}
+ #solarStamp{font-size:1.32rem}
+}
+@media(max-height:510px) and (orientation:landscape){
+ #sunDial{top:60px;right:calc(var(--p) + 51px);width:323px;padding:6px 11px 9px;border-radius:17px}
+ #solarAngle{display:none}
+ #sunDial .solarMeter{margin-top:5px}
+}
+
+@media(min-width:385px) and (max-width:442px){
+ header{gap:5px}
+ .identity{gap:6px}
+ .identity strong{font-size:clamp(.94rem,4vw,1.16rem);letter-spacing:.018em}
+ .identity img{width:35px}
+ .identity span span{font-size:.65rem}
+ #actions .lighting button{width:32px}
+}
+@media(max-width:349px){
+ #actions .lighting button{min-width:26px;width:clamp(26px,9.9vw,33px)}
+}
+@media(min-width:821px) and (max-width:927px){
+ #actions{gap:6px}
+ #actions .lighting button,#actions .moreActions button{min-width:32px;padding-inline:7px}
+}
+
+.adNotes{display:flex;align-items:center;justify-content:space-between;font-size:12px;margin:-5px 0 10px;line-height:1.32;gap:4px}
+#panelBody .adNotes a{color:#acdcfc;text-decoration:none}
+#panelBody .adNotes a:hover{color:white;text-decoration:underline;text-underline-offset:3px}
+.adNotes button{font:inherit;color:white;white-space:nowrap;padding:5px 9px;min-height:29px;border:1px solid #acd7fa3b;background:#a9d5ed11;border-radius:7px}
+.adNotes button[aria-pressed=true]{color:#05203d;background:var(--light)}
+.programPicker #cue{color:#fff;text-shadow:0 0 2px #001726,0 0 5px #00172a}
+
 </style>
 </head>
 <body>
@@ -346,6 +421,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
      <button data-time="dawn" aria-label="晨光" title="晨光" data-icon="rise"><span>晨光</span></button>
      <button data-time="gold" aria-label="黄昏" title="黄昏" data-icon="sunset"><span>黄昏</span></button>
      <button data-time="night" aria-label="夜场" title="夜场" data-icon="moon"><span>夜场</span></button>
+     <button data-act="solar" aria-label="曼彻斯特日照" id="solarToggle" title="按日期和时间查看日照" data-icon="clock" aria-controls="sunDial" aria-expanded="false"><span id="solarButtonLabel">15:00</span></button>
     </div>
     <div class="glass moreActions">
      <button data-panel="settings" aria-label="设置" title="画质与图层" data-icon="tuning"></button>
@@ -355,6 +431,22 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
     </div>
    </div>
   </header>
+  <section class="glass" hidden id="sunDial" aria-label="曼彻斯特日照">
+   <div class="dateRow">
+    <strong>曼彻斯特日照</strong>
+    <input type="date" id="solarDate" aria-label="日照日期" min="2026-07-01" max="2027-06-30" value="2026-08-23">
+    <button type="button" id="solarClose" data-icon="close" aria-label="收起日照控制" title="收起"></button>
+   </div>
+   <div class="solarMeter">
+    <button id="solarPlay" type="button" title="播放日照变化" aria-label="播放日照变化" data-icon="play"></button>
+    <output for="solarTime"><b id="solarStamp">15:00</b> <small id="solarZone">BST</small></output>
+    <div class="solarTrack">
+     <input type="range" id="solarTime" aria-label="英国当地时间" min="365" max="1200" step="1" value="900">
+     <div><span id="solarFrom"></span><span id="solarUntil"></span></div>
+    </div>
+   </div>
+   <p id="solarAngle"></p>
+  </section>
   <aside id="sideTools" aria-label="镜头工具">
     <div class="glass column">
      <button data-act="in" title="放大 ＋" aria-label="放大" data-icon="plus"></button>
@@ -435,6 +527,8 @@ https://ambientcg.com/view?id=Grass001
 
 资料
 https://evertaut.co.uk/case-studies-details/manchester-city-football-club/
+https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF
+https://www.gov.uk/when-do-the-clocks-change
 https://www.harrodsport.com/products/4g-stadium-pro-goal
 https://www.mancity.com/meta/media/1irhev3k/etihad.png
 https://www.mancity.com/meta/media/yevl4oh1/new-desktop-gold-price-map-2627.pdf
@@ -465,6 +559,29 @@ https://stairmediaglobal.com/stairmedias-system-delivers-amazing-results-a-case-
 https://www.mancity.com/news/mens/city-v-bournemouth-match-gallery-pl-23-aug-63923072
 https://www.mancity.com/news/mens/city-v-sunderland-match-gallery-6-dec-63900622
 https://www.mancity.com/news/mens/city-v-coventry-match-gallery-pl-5-sep-63924208
+
+场边与看台的最新照片参考
+https://www.mancity.com/news/mens/city-v-bradford-gallery-carabao-cup-15-dec-63932947
+https://www.mancity.com/news/mens/city-v-hull-match-gallery-pl-19-dec-63933283
+https://www.mancity.com/news/mens/city-v-leeds-match-gallery-pl-2-dec-63931813
+https://www.mancity.com/news/mens/city-v-chelsea-match-gallery-pl-12-dec-63932679
+https://www.mancity.com/news/club/man-city-publicis-sapient-partnership-announcement-63875679
+https://www.mancity.com/news/club/official-automotive-partner-announced-63906355
+https://www.mancity.com/news/club/lucozade-partnership-63905645
+https://www.mancity.com/club/partners/aux
+https://www.mancity.com/news/club/stair-media-partnership-man-city-63863540
+https://www.mancity.com/news/club/manchester-city-has-today-announced-the-renewal-of-its-global-partnership-with-unilumin-63799261
+https://www.mancity.com/meta/media/acait4ww/mcfc_annual_report_2025.pdf#page=31
+年报场景按 2024/25 年报照片中的三组表面重排。楼层和座位仍以 2026/27 模型为基础。广告的动画、播出时长及组合为独立模拟。
+
+建筑与照明参考
+https://www.griffithsevans.com/projects/etihad/
+https://www.mancity.com/meta/media/2axiocfh/sustainability-game-plan-august-2021.pdf#page=36
+https://www.mancity.com/news/club/new-screens-at-the-blue-carpet-experience-63842997
+https://www.mancity.com/hospitality/the-tunnel-club-premier
+https://www.gml.noaa.gov/grad/solcalc/solareqns.PDF
+https://polyhaven.com/a/oak_veneer_02
+太阳位置使用曼彻斯特当地日期、经度和纬度计算，能见度、材料反射、灯具数量、配光及开灯时间依照照片模拟。
 
 Open source software licenses
 
