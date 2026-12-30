@@ -484,8 +484,22 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
   .viewTools select{font-size:14px}
 }
 
+
+#postcard{display:grid;place-items:center;margin:12px 0 7px}
+#postcard img{display:block;max-width:100%;width:auto;height:auto;border-radius:11px;object-fit:contain}
+#postcard #gameCard{max-height:min(40dvh,371px)}
+#postcard #codeCard{width:min(76%,259px);image-rendering:pixelated}
+#panelBody .cardOps{display:flex;justify-content:space-evenly;align-items:center;gap:8px;margin:4px 0}
+#panelBody .cardOps a,#panelBody .cardOps button{display:flex;justify-content:center;align-items:center;font-size:.91rem;font-weight:640;line-height:1.15;color:var(--light);background:none;padding:10px 12px;text-decoration:none;min-height:40px}
+#panelBody .cardOps a:hover,#panelBody .cardOps button:hover{color:white;text-decoration:underline;text-underline-offset:4px}
+#panelBody .shareModes{margin-top:4px}
+#panelBody .privateCode{margin-top:15px}
+#shareField{font:500 .92rem Num,sans-serif;text-overflow:ellipsis}
+#shareCode{margin-bottom:7px}
+#suiteStep{flex-direction:row-reverse;min-height:41px}
+
 </style>
-<link rel="preload" as="fetch" href="./etihad.stad?v=18747dccadda" crossorigin="anonymous" fetchpriority="high"></head>
+<link rel="preload" as="fetch" href="./etihad.stad?v=9438dcd0045b" crossorigin="anonymous" fetchpriority="high"></head>
 <body>
 <main id="experience" aria-label="曼城伊蒂哈德球场三维漫游">
  <canvas id="screen" aria-label="可交互球场。拖动观察，滚轮缩放。点击座椅进入观众视角。" tabindex="0"></canvas>
@@ -570,7 +584,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
   </footer>
   <div id="seatActions" class="glass" hidden><button data-act="forward" data-icon="next" title="前一排" aria-label="前一排"></button><button data-act="left" aria-label="左边座位" data-icon="prev"></button><button data-act="stand" data-icon="eye"><span>站立</span></button><button data-act="right" aria-label="右边座位" data-icon="next"></button><button data-act="back" data-icon="next" title="后一排" aria-label="后一排"></button></div>
   <div id="tourActions" class="glass" hidden><button data-act="prev" aria-label="上一镜" data-icon="prev"></button><button data-act="hold" aria-label="暂停导览" data-icon="pause"></button><span id="chapter"></span><button data-act="next" aria-label="下一镜" data-icon="next"></button><button data-act="tour" aria-label="退出导览" data-icon="close"></button></div>
-  <div id="floating"><button data-act="fold" id="fold" class="glass" data-icon="seat" hidden><span>放下座垫</span></button><button data-act="roof" id="roof" class="glass" data-icon="layers" hidden><span>隐藏屋顶</span></button></div>
+  <div id="floating"><button data-act="suiteStep" id="suiteStep" class="glass" data-icon="next" hidden><span>走向阳台</span></button><button data-act="fold" id="fold" class="glass" data-icon="seat" hidden><span>放下座垫</span></button><button data-act="roof" id="roof" class="glass" data-icon="layers" hidden><span>隐藏屋顶</span></button></div>
  </div>
  <div id="tapBack"><button data-act="hide" class="glass" data-icon="eye" aria-label="显示界面"></button></div>
  <div id="seatBar" class="glass" hidden>
@@ -586,7 +600,7 @@ body.viewing #nav:hover,body.viewing #sideTools:hover{opacity:1}
  <div id="notice" role="status" aria-live="polite"></div>
  <noscript>打开此交互球场需要启用 JavaScript 和 WebGL 2。</noscript>
 </main>
-<script src="./stadium.js?v=6a53d8f8998a" defer fetchpriority="high"></script>
+<script src="./stadium.js?v=6808707470b2" defer fetchpriority="high"></script>
 <script id="acknowledgments" type="text/plain">伊蒂哈德球场  /  看台漫游
 这是独立制作的互动建筑研究，参照 2026/27 赛季公开资料。为方便检视模型，场内留空。
 看台区域、座椅、广告时序、球场周边和光照有估算，并非俱乐部的官方导览或票务座位图。
@@ -749,6 +763,38 @@ https://www.usmodernist.org/AJUK/AJUK-2002-05-16.PDF#page=31
 https://www.arielplastics.com/~/media/Files/Daylight-Systems-Document-Library/Marketing-Documents/Stadia---Technical-Guide.pdf#page=12
 https://www.arup.com/en-us/projects/etihad-stadium/
 
+
+2026 年 9 月 5 日　曼城对考文垂
+相机由两侧边线、禁区、中线和中心圆估计。将草坪阴影方向、遮光边界与照片对齐后，以英国夏令时 12 时 41 分的太阳位置做视觉近似。该时刻不是可核实的拍摄时间。赛前双层 Asahi、主场欢迎语、GOAL 和 Hospitality 环屏以及到场人数大屏来自同场不同照片。比赛人物换为两队标志。缺少完整公开播出表，视角之外的屏幕组合、动画节奏和切换时长由模型制作。
+https://www.mancity.com/news/mens/city-v-coventry-match-gallery-pl-5-sep-63924208
+https://www.mancity.com/meta/media/djcprqot/etihad.png
+https://www.mancity.com/meta/media/v1vbopjj/1-0-cele.png
+https://www.mancity.com/meta/media/y44nxrly/attendance.png
+https://en.wikipedia.org/wiki/File:Coventry_City_FC_crest.svg
+https://images.gc.coventrycityfcservices.co.uk/07c751e0-1396-11ef-bc5d-0b5080968fad.png
+
+北看台面向草坪的十间客房、观赛阳台和屋顶连接件
+房间面积参考酒店资料，每间最多十二位参考俱乐部说明。阳台台阶、位置、栏杆、木饰面、灯光和管线结合公开渲染图与现场摄影推定。中间两间展示精细内景，外侧房间简化。阳台镜头与公开售票座位分开，未为包厢编造票面座号。钢索接头按供货商和施工照片近似。
+https://www.radissonhotels.com/en-us/hotels/radisson-blu-medlock-manchester/meeting-events
+https://www.mancity.com/hospitality/pitch-view-rooms
+https://www.mancity.com/meta/media/5ukbd1oa/pv-updated-2.png
+https://www.mancity.com/news/mens/man-city-matchday-hospitality-now-on-sale-2026-27-63919788
+https://www.daverbarandcable.co.uk/projects/etihad-stadium-north-stand-manchester
+https://live.mancity.com/news/club/north-stand-etihad-man-city-rood-update-gallery-63891448
+
+转播设备
+英超手册附录 4 用作场边机位布置的参考。麦克风防风罩、拾音杆、遥控云台、三脚架、信号线和镀膜镜头按通用器材建模，具体品牌、型号、数量和比赛日摆位未获确认。
+https://resources.premierleague.pulselive.com/premierleague/document/2025/07/24/99839920-d274-42aa-a2ac-e5612b4f6c61/PL_Handbook_25-26_Digital_24.07.pdf#page=293
+https://www.proaudio.tech/news/broadcast/sennheiser-for-topvision-football-broadcasting?format=pdf&tmpl=component#page=1
+
+QR Code Generator for JavaScript
+Copyright (c) 2009 Kazuhiko Arase
+https://github.com/kazuhikoarase/qrcode-generator
+The word QR Code is a registered trademark of DENSO WAVE INCORPORATED.
+MIT License
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 three
 The MIT License
